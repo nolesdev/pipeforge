@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pipeforge - Visual CI/CD Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🛠️ pipeforge</div>
+        <div class="controls">
+            <select id="platform-select">
+                <option value="github">GitHub Actions</option>
+                <option value="gitlab">GitLab CI</option>
+            </select>
+            <button id="add-job-btn">+ Add Job</button>
+            <button id="export-btn" class="primary">Export YAML</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="canvas-container">
+            <svg id="connections-layer"></svg>
+            <div id="nodes-layer"></div>
+        </div>
+        
+        <aside id="properties-panel" class="hidden">
+            <div class="panel-header">
+                <h3>Job Properties</h3>
+                <button id="close-panel">×</button>
+            </div>
+            <div class="panel-content">
+                <div class="form-group">
+                    <label>Job ID</label>
+                    <input type="text" id="prop-id">
+                </div>
+                <div class="form-group">
+                    <label>Job Name</label>
+                    <input type="text" id="prop-name">
+                </div>
+                <div class="form-group">
+                    <label>Runs On</label>
+                    <input type="text" id="prop-runs-on" value="ubuntu-latest">
+                </div>
+                <h4>Steps</h4>
+                <div id="steps-container"></div>
+                <button id="add-step-btn" class="secondary">+ Add Step</button>
+            </div>
+        </aside>
+
+        <aside id="yaml-preview-panel">
+            <div class="panel-header">
+                <h3>Live YAML Preview</h3>
+            </div>
+            <pre><code id="yaml-code" class="language-yaml"></code></pre>
+        </aside>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
